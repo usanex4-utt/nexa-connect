@@ -304,6 +304,22 @@ def session_details(
     }
 
 
+@app.post("/api/share/{token}/consent")
+def record_consent(token: str, consent: bool):
+    item = get_session(token)
+
+    if consent is not True:
+        item["consent"] = False
+        item["latest_location"] = None
+        return {"ok": True, "consent": False}
+
+    item["consent"] = True
+    item["consented_at"] = utcnow()
+
+    return {"ok": True, "consent": True}
+    
+
+
 @app.post("/api/admin/sessions/{token}/stop")
 def admin_stop(
     token: str,
